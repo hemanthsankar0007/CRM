@@ -1,0 +1,34 @@
+[
+  {
+    "id": "c1",
+    "caseTitle": "Login reset not delivered",
+    "relatedProspect": "p1",
+    "priority": "High",
+    "status": "Open",
+    "assignedOwner": "u4"
+  },
+  {
+    "id": "c2",
+    "caseTitle": "Billing cycle clarification",
+    "relatedProspect": "p4",
+    "priority": "Medium",
+    "status": "In Progress",
+    "assignedOwner": "u4"
+  },
+  {
+    "id": "c3",
+    "caseTitle": "API webhook setup",
+    "relatedProspect": "p7",
+    "priority": "Low",
+    "status": "Pending",
+    "assignedOwner": "u4"
+  },
+  {
+    "id": "c4",
+    "caseTitle": "Contract PDF mismatch",
+    "relatedProspect": "p2",
+    "priority": "High",
+    "status": "Open",
+    "assignedOwner": "u4"
+  }
+]

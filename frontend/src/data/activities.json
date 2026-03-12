@@ -1,0 +1,50 @@
+[
+  {
+    "id": "a1",
+    "type": "Call",
+    "prospectId": "p1",
+    "userId": "u2",
+    "timestamp": "2026-02-28T09:15:00",
+    "message": "Discovery call completed with Maya Iyer."
+  },
+  {
+    "id": "a2",
+    "type": "Email",
+    "prospectId": "p2",
+    "userId": "u3",
+    "timestamp": "2026-02-28T10:40:00",
+    "message": "Sent proposal summary and next steps."
+  },
+  {
+    "id": "a3",
+    "type": "Stage Change",
+    "prospectId": "p4",
+    "userId": "u3",
+    "timestamp": "2026-02-27T16:30:00",
+    "message": "Opportunity moved to Closed Won."
+  },
+  {
+    "id": "a4",
+    "type": "Task Completed",
+    "prospectId": "p7",
+    "userId": "u4",
+    "timestamp": "2026-02-27T13:00:00",
+    "message": "Resolved API webhook setup note."
+  },
+  {
+    "id": "a5",
+    "type": "Note",
+    "prospectId": "p3",
+    "userId": "u2",
+    "timestamp": "2026-02-26T11:10:00",
+    "message": "Interested after internal budget review in March."
+  },
+  {
+    "id": "a6",
+    "type": "Email",
+    "prospectId": "p8",
+    "userId": "u3",
+    "timestamp": "2026-02-26T18:45:00",
+    "message": "Shared implementation timeline."
+  }
+]

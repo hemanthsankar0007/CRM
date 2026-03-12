@@ -1,0 +1,181 @@
+[
+  {
+    "id": "p1",
+    "email": "maya@pulseapps.io",
+    "firstName": "Maya",
+    "lastName": "Iyer",
+    "ownerId": "u2",
+    "jobRole": "Product Lead",
+    "phoneNumber": "+91 98765 11220",
+    "journeyStage": "Qualified",
+    "leadState": "Follow-Up Needed",
+    "score": 4,
+    "source": "LinkedIn",
+    "followUpDueDate": "2026-02-26",
+    "organizationIds": ["o1"],
+    "opportunityIds": ["op1"],
+    "supportCaseIds": ["c1"],
+    "notes": [
+      {
+        "id": "n1",
+        "text": "Wants SSO before procurement review.",
+        "createdAt": "2026-02-21T10:20:00",
+        "authorId": "u2"
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "email": "rahul@bloomstack.com",
+    "firstName": "Rahul",
+    "lastName": "Sethi",
+    "ownerId": "u3",
+    "jobRole": "Founder",
+    "phoneNumber": "+91 98221 44220",
+    "journeyStage": "Proposal Sent",
+    "leadState": "Waiting",
+    "score": 5,
+    "source": "Referral",
+    "followUpDueDate": "2026-03-01",
+    "organizationIds": ["o2"],
+    "opportunityIds": ["op2"],
+    "supportCaseIds": [],
+    "notes": [
+      {
+        "id": "n2",
+        "text": "Decision expected after board meeting.",
+        "createdAt": "2026-02-25T14:40:00",
+        "authorId": "u3"
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "email": "ananya@finedge.in",
+    "firstName": "Ananya",
+    "lastName": "Rao",
+    "ownerId": "u2",
+    "jobRole": "Operations Manager",
+    "phoneNumber": "+91 97611 77330",
+    "journeyStage": "Engaged",
+    "leadState": "Open",
+    "score": 3,
+    "source": "Website",
+    "followUpDueDate": "2026-02-24",
+    "organizationIds": ["o3"],
+    "opportunityIds": ["op3"],
+    "supportCaseIds": [],
+    "notes": []
+  },
+  {
+    "id": "p4",
+    "email": "dev@orbitpay.com",
+    "firstName": "Dev",
+    "lastName": "Kohli",
+    "ownerId": "u3",
+    "jobRole": "CTO",
+    "phoneNumber": "+91 99900 77441",
+    "journeyStage": "Won",
+    "leadState": "Converted",
+    "score": 5,
+    "source": "Cold Outreach",
+    "followUpDueDate": "2026-03-10",
+    "organizationIds": ["o4"],
+    "opportunityIds": ["op4"],
+    "supportCaseIds": ["c2"],
+    "notes": [
+      {
+        "id": "n4",
+        "text": "Expansion seat conversation scheduled for April.",
+        "createdAt": "2026-02-27T11:10:00",
+        "authorId": "u3"
+      }
+    ]
+  },
+  {
+    "id": "p5",
+    "email": "tara@craftloop.ai",
+    "firstName": "Tara",
+    "lastName": "Nair",
+    "ownerId": "u2",
+    "jobRole": "Growth Manager",
+    "phoneNumber": "+91 90811 23456",
+    "journeyStage": "New",
+    "leadState": "Open",
+    "score": 2,
+    "source": "Website",
+    "followUpDueDate": "2026-02-27",
+    "organizationIds": [],
+    "opportunityIds": [],
+    "supportCaseIds": [],
+    "notes": []
+  },
+  {
+    "id": "p6",
+    "email": "vivek@northlane.io",
+    "firstName": "Vivek",
+    "lastName": "Jain",
+    "ownerId": "u3",
+    "jobRole": "CEO",
+    "phoneNumber": "+91 99553 11209",
+    "journeyStage": "Lost",
+    "leadState": "Disqualified",
+    "score": 1,
+    "source": "LinkedIn",
+    "followUpDueDate": "2026-01-25",
+    "organizationIds": ["o5"],
+    "opportunityIds": ["op6"],
+    "supportCaseIds": [],
+    "notes": [
+      {
+        "id": "n6",
+        "text": "No budget approved this quarter.",
+        "createdAt": "2026-01-16T09:00:00",
+        "authorId": "u3"
+      }
+    ]
+  },
+  {
+    "id": "p7",
+    "email": "riya@cloudnest.tech",
+    "firstName": "Riya",
+    "lastName": "Bose",
+    "ownerId": "u2",
+    "jobRole": "Head of Sales",
+    "phoneNumber": "+91 98300 98123",
+    "journeyStage": "Qualified",
+    "leadState": "Follow-Up Needed",
+    "score": 4,
+    "source": "Referral",
+    "followUpDueDate": "2026-03-02",
+    "organizationIds": ["o6"],
+    "opportunityIds": ["op7"],
+    "supportCaseIds": ["c3"],
+    "notes": []
+  },
+  {
+    "id": "p8",
+    "email": "zara@peakcommerce.co",
+    "firstName": "Zara",
+    "lastName": "Khan",
+    "ownerId": "u3",
+    "jobRole": "Revenue Ops",
+    "phoneNumber": "+91 98710 55880",
+    "journeyStage": "Proposal Sent",
+    "leadState": "Waiting",
+    "score": 3,
+    "source": "Other",
+    "followUpDueDate": "2026-02-23",
+    "organizationIds": ["o7"],
+    "opportunityIds": ["op8"],
+    "supportCaseIds": [],
+    "notes": [
+      {
+        "id": "n8",
+        "text": "Security questionnaire sent.",
+        "createdAt": "2026-02-22T17:45:00",
+        "authorId": "u3"
+      }
+    ]
+  }
+]

@@ -1,0 +1,135 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: LaunchOS API stack (FastAPI + API Gateway).
+
+Parameters:
+  Environment:
+    Type: String
+  MongoUri:
+    Type: String
+    NoEcho: true
+  JwtSecret:
+    Type: String
+    NoEcho: true
+  FrontendUrl:
+    Type: String
+  SesRegion:
+    Type: String
+  QueueUrl:
+    Type: String
+  QueueArn:
+    Type: String
+  EmailPolicyArn:
+    Type: String
+  GoogleClientId:
+    Type: String
+    Default: ""
+  GoogleClientSecret:
+    Type: String
+    NoEcho: true
+    Default: ""
+  GoogleRedirectUri:
+    Type: String
+    Default: ""
+  MicrosoftClientId:
+    Type: String
+    Default: ""
+  MicrosoftClientSecret:
+    Type: String
+    NoEcho: true
+    Default: ""
+  MicrosoftTenantId:
+    Type: String
+    Default: common
+  MicrosoftRedirectUri:
+    Type: String
+    Default: ""
+  AwsAccessKeyId:
+    Type: String
+    Default: ""
+  AwsSecretAccessKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+  GeminiApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+  GeminiModel:
+    Type: String
+    Default: gemini-2.5-flash
+  GeminiTimeoutSeconds:
+    Type: String
+    Default: "30"
+
+Resources:
+  LaunchOSHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: !Ref Environment
+      CorsConfiguration:
+        AllowMethods:
+          - GET
+          - POST
+          - PATCH
+          - DELETE
+          - OPTIONS
+        AllowHeaders:
+          - Authorization
+          - Content-Type
+        AllowOrigins:
+          - !Ref FrontendUrl
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub launchos-api-${Environment}
+      CodeUri: ../../
+      Handler: app.lambda_handler.handler
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - !Ref EmailPolicyArn
+        - Statement:
+            - Effect: Allow
+              Action:
+                - sqs:SendMessage
+              Resource: !Ref QueueArn
+      Environment:
+        Variables:
+          APP_ENV: !Ref Environment
+          MONGODB_URI: !Ref MongoUri
+          JWT_SECRET: !Ref JwtSecret
+          FRONTEND_URL: !Ref FrontendUrl
+          SES_REGION: !Ref SesRegion
+          SQS_QUEUE_URL: !Ref QueueUrl
+          GOOGLE_CLIENT_ID: !Ref GoogleClientId
+          GOOGLE_CLIENT_SECRET: !Ref GoogleClientSecret
+          GOOGLE_REDIRECT_URI: !Ref GoogleRedirectUri
+          MICROSOFT_CLIENT_ID: !Ref MicrosoftClientId
+          MICROSOFT_CLIENT_SECRET: !Ref MicrosoftClientSecret
+          MICROSOFT_TENANT_ID: !Ref MicrosoftTenantId
+          MICROSOFT_REDIRECT_URI: !Ref MicrosoftRedirectUri
+          AWS_ACCESS_KEY_ID: !Ref AwsAccessKeyId
+          AWS_SECRET_ACCESS_KEY: !Ref AwsSecretAccessKey
+          GEMINI_API_KEY: !Ref GeminiApiKey
+          GEMINI_MODEL: !Ref GeminiModel
+          GEMINI_TIMEOUT_SECONDS: !Ref GeminiTimeoutSeconds
+      Events:
+        ApiProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref LaunchOSHttpApi
+            Path: /{proxy+}
+            Method: ANY
+        ApiRoot:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref LaunchOSHttpApi
+            Path: /
+            Method: ANY
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${LaunchOSHttpApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}
+  ApiFunctionArn:
+    Value: !GetAtt ApiFunction.Arn

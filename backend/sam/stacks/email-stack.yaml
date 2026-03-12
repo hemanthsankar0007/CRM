@@ -1,0 +1,74 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: LaunchOS email and permissions stack.
+
+Parameters:
+  Environment:
+    Type: String
+  SesRegion:
+    Type: String
+  MongoUri:
+    Type: String
+    NoEcho: true
+  JwtSecret:
+    Type: String
+    NoEcho: true
+  QueueUrl:
+    Type: String
+  QueueArn:
+    Type: String
+
+Resources:
+  EmailSendPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: !Sub launchos-email-send-${Environment}
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - ses:SendEmail
+              - ses:SendRawEmail
+            Resource: "*"
+
+  EmailWorkerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub launchos-email-worker-${Environment}
+      CodeUri: ../../
+      Handler: app.workers.email_worker.lambda_handler
+      Timeout: 60
+      MemorySize: 256
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - !Ref EmailSendPolicy
+        - Statement:
+            - Effect: Allow
+              Action:
+                - sqs:ReceiveMessage
+                - sqs:DeleteMessage
+                - sqs:GetQueueAttributes
+              Resource: !Ref QueueArn
+      Environment:
+        Variables:
+          APP_ENV: !Ref Environment
+          MONGODB_URI: !Ref MongoUri
+          JWT_SECRET: !Ref JwtSecret
+          SES_REGION: !Ref SesRegion
+          SQS_QUEUE_URL: !Ref QueueUrl
+      Events:
+        SQSTrigger:
+          Type: SQS
+          Properties:
+            Queue: !Ref QueueArn
+            BatchSize: 5
+            FunctionResponseTypes:
+              - ReportBatchItemFailures
+
+Outputs:
+  EmailPolicyArn:
+    Value: !Ref EmailSendPolicy
+  EmailWorkerArn:
+    Value: !GetAtt EmailWorkerFunction.Arn
+

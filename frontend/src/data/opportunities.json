@@ -1,0 +1,98 @@
+[
+  {
+    "id": "op1",
+    "opportunityName": "Pulse Apps Annual Suite",
+    "organization": "o1",
+    "value": 180000,
+    "stage": "Discussion",
+    "expectedCloseDate": "2026-02-24",
+    "assignedOwner": "u2",
+    "createdAt": "2026-01-18",
+    "stageEnteredAt": "2026-02-10",
+    "lostReason": null
+  },
+  {
+    "id": "op2",
+    "opportunityName": "BloomStack Expansion",
+    "organization": "o2",
+    "value": 320000,
+    "stage": "Proposal",
+    "expectedCloseDate": "2026-03-22",
+    "assignedOwner": "u3",
+    "createdAt": "2026-02-02",
+    "stageEnteredAt": "2026-02-20",
+    "lostReason": null
+  },
+  {
+    "id": "op3",
+    "opportunityName": "FinEdge Automation",
+    "organization": "o3",
+    "value": 95000,
+    "stage": "Discovery",
+    "expectedCloseDate": "2026-02-20",
+    "assignedOwner": "u2",
+    "createdAt": "2026-01-15",
+    "stageEnteredAt": "2026-02-01",
+    "lostReason": null
+  },
+  {
+    "id": "op4",
+    "opportunityName": "OrbitPay Multi-Team License",
+    "organization": "o4",
+    "value": 410000,
+    "stage": "Closed Won",
+    "expectedCloseDate": "2026-02-02",
+    "assignedOwner": "u3",
+    "createdAt": "2026-01-07",
+    "stageEnteredAt": "2026-02-02",
+    "lostReason": null
+  },
+  {
+    "id": "op5",
+    "opportunityName": "NovaCare Pilot",
+    "organization": "o3",
+    "value": 120000,
+    "stage": "Negotiation",
+    "expectedCloseDate": "2026-03-30",
+    "assignedOwner": "u2",
+    "createdAt": "2026-01-30",
+    "stageEnteredAt": "2026-02-05",
+    "lostReason": null
+  },
+  {
+    "id": "op6",
+    "opportunityName": "Northlane Revamp",
+    "organization": "o5",
+    "value": 145000,
+    "stage": "Closed Lost",
+    "expectedCloseDate": "2026-01-14",
+    "assignedOwner": "u3",
+    "createdAt": "2025-12-12",
+    "stageEnteredAt": "2026-01-14",
+    "lostReason": "Budget"
+  },
+  {
+    "id": "op7",
+    "opportunityName": "CloudNest Scale Pack",
+    "organization": "o6",
+    "value": 210000,
+    "stage": "Discussion",
+    "expectedCloseDate": "2026-03-19",
+    "assignedOwner": "u2",
+    "createdAt": "2026-02-11",
+    "stageEnteredAt": "2026-02-26",
+    "lostReason": null
+  },
+  {
+    "id": "op8",
+    "opportunityName": "Peak Commerce AI Assistant",
+    "organization": "o7",
+    "value": 270000,
+    "stage": "Negotiation",
+    "expectedCloseDate": "2026-02-26",
+    "assignedOwner": "u3",
+    "createdAt": "2026-01-21",
+    "stageEnteredAt": "2026-02-01",
+    "lostReason": null
+  }
+]

@@ -1,0 +1,137 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: LaunchOS backend parent stack (nested SAM applications).
+
+Globals:
+  Function:
+    Runtime: python3.11
+    Timeout: 30
+    MemorySize: 512
+    Tracing: Active
+
+Parameters:
+  Environment:
+    Type: String
+    Default: staging
+    AllowedValues:
+      - local
+      - staging
+      - production
+  MongoUri:
+    Type: String
+    NoEcho: true
+  JwtSecret:
+    Type: String
+    NoEcho: true
+  FrontendUrl:
+    Type: String
+  SesRegion:
+    Type: String
+    Default: us-east-1
+  GoogleClientId:
+    Type: String
+    Default: ""
+  GoogleClientSecret:
+    Type: String
+    NoEcho: true
+    Default: ""
+  GoogleRedirectUri:
+    Type: String
+    Default: ""
+  MicrosoftClientId:
+    Type: String
+    Default: ""
+  MicrosoftClientSecret:
+    Type: String
+    NoEcho: true
+    Default: ""
+  MicrosoftTenantId:
+    Type: String
+    Default: common
+  MicrosoftRedirectUri:
+    Type: String
+    Default: ""
+  AwsAccessKeyId:
+    Type: String
+    Default: ""
+  AwsSecretAccessKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+  GeminiApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+  GeminiModel:
+    Type: String
+    Default: gemini-2.5-flash
+  GeminiTimeoutSeconds:
+    Type: String
+    Default: "30"
+
+Resources:
+  QueueStack:
+    Type: AWS::Serverless::Application
+    Properties:
+      Location: stacks/queue-stack.yaml
+      Parameters:
+        Environment: !Ref Environment
+
+  EmailStack:
+    Type: AWS::Serverless::Application
+    Properties:
+      Location: stacks/email-stack.yaml
+      Parameters:
+        Environment: !Ref Environment
+        SesRegion: !Ref SesRegion
+        MongoUri: !Ref MongoUri
+        JwtSecret: !Ref JwtSecret
+        QueueUrl: !GetAtt QueueStack.Outputs.QueueUrl
+        QueueArn: !GetAtt QueueStack.Outputs.QueueArn
+
+  ApiStack:
+    Type: AWS::Serverless::Application
+    Properties:
+      Location: stacks/api-stack.yaml
+      Parameters:
+        Environment: !Ref Environment
+        MongoUri: !Ref MongoUri
+        JwtSecret: !Ref JwtSecret
+        FrontendUrl: !Ref FrontendUrl
+        SesRegion: !Ref SesRegion
+        QueueUrl: !GetAtt QueueStack.Outputs.QueueUrl
+        QueueArn: !GetAtt QueueStack.Outputs.QueueArn
+        EmailPolicyArn: !GetAtt EmailStack.Outputs.EmailPolicyArn
+        GoogleClientId: !Ref GoogleClientId
+        GoogleClientSecret: !Ref GoogleClientSecret
+        GoogleRedirectUri: !Ref GoogleRedirectUri
+        MicrosoftClientId: !Ref MicrosoftClientId
+        MicrosoftClientSecret: !Ref MicrosoftClientSecret
+        MicrosoftTenantId: !Ref MicrosoftTenantId
+        MicrosoftRedirectUri: !Ref MicrosoftRedirectUri
+        AwsAccessKeyId: !Ref AwsAccessKeyId
+        AwsSecretAccessKey: !Ref AwsSecretAccessKey
+        GeminiApiKey: !Ref GeminiApiKey
+        GeminiModel: !Ref GeminiModel
+        GeminiTimeoutSeconds: !Ref GeminiTimeoutSeconds
+
+  SchedulerStack:
+    Type: AWS::Serverless::Application
+    Properties:
+      Location: stacks/scheduler-stack.yaml
+      Parameters:
+        Environment: !Ref Environment
+        MongoUri: !Ref MongoUri
+        JwtSecret: !Ref JwtSecret
+        QueueUrl: !GetAtt QueueStack.Outputs.QueueUrl
+        QueueArn: !GetAtt QueueStack.Outputs.QueueArn
+        EmailPolicyArn: !GetAtt EmailStack.Outputs.EmailPolicyArn
+        SesRegion: !Ref SesRegion
+
+Outputs:
+  ApiUrl:
+    Description: HTTP API base URL
+    Value: !GetAtt ApiStack.Outputs.ApiUrl
+  QueueUrl:
+    Description: Email queue URL
+    Value: !GetAtt QueueStack.Outputs.QueueUrl

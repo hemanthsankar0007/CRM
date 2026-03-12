@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: LaunchOS scheduler stack (overdue task scan every 5 minutes).
+
+Parameters:
+  Environment:
+    Type: String
+  MongoUri:
+    Type: String
+    NoEcho: true
+  JwtSecret:
+    Type: String
+    NoEcho: true
+  SesRegion:
+    Type: String
+  QueueUrl:
+    Type: String
+  QueueArn:
+    Type: String
+  EmailPolicyArn:
+    Type: String
+
+Resources:
+  OverdueTaskSchedulerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub launchos-overdue-scheduler-${Environment}
+      CodeUri: ../../
+      Handler: app.lambdas.scheduler_handler.handler
+      Timeout: 60
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - !Ref EmailPolicyArn
+        - Statement:
+            - Effect: Allow
+              Action:
+                - sqs:SendMessage
+              Resource: !Ref QueueArn
+      Environment:
+        Variables:
+          APP_ENV: !Ref Environment
+          MONGODB_URI: !Ref MongoUri
+          JWT_SECRET: !Ref JwtSecret
+          SES_REGION: !Ref SesRegion
+          SQS_QUEUE_URL: !Ref QueueUrl
+          SCHEDULER_ORGANIZATION_ID: ""
+          SCHEDULER_ACTOR_ID: "scheduler"
+      Events:
+        FiveMinuteSchedule:
+          Type: Schedule
+          Properties:
+            Schedule: rate(5 minutes)
+            Enabled: true
+
+Outputs:
+  SchedulerArn:
+    Value: !GetAtt OverdueTaskSchedulerFunction.Arn

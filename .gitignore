@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python virtual environments
+.venv/
+venv/
+backend/.venv/
+
+# Python cache / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend build artifacts
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+frontend/.vite/
+
+# Environment files / secrets
+.env
+backend/.env
+frontend/.env
+
+# Logs / temp files
+*.log
+*.tmp
+temp_*.js

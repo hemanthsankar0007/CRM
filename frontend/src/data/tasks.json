@@ -1,0 +1,52 @@
+[
+  {
+    "id": "t1",
+    "taskTitle": "Send pricing follow-up",
+    "relatedProspect": "p2",
+    "dueDate": "2026-02-24",
+    "assignedTo": "u3",
+    "status": "Open",
+    "priority": "High",
+    "repeat": "None"
+  },
+  {
+    "id": "t2",
+    "taskTitle": "Product demo recap",
+    "relatedProspect": "p1",
+    "dueDate": "2026-02-27",
+    "assignedTo": "u2",
+    "status": "Open",
+    "priority": "Medium",
+    "repeat": "Weekly"
+  },
+  {
+    "id": "t3",
+    "taskTitle": "Renewal check-in",
+    "relatedProspect": "p4",
+    "dueDate": "2026-03-01",
+    "assignedTo": "u2",
+    "status": "In Progress",
+    "priority": "Low",
+    "repeat": "Monthly"
+  },
+  {
+    "id": "t4",
+    "taskTitle": "Intro call scheduling",
+    "relatedProspect": "p5",
+    "dueDate": "2026-02-25",
+    "assignedTo": "u3",
+    "status": "Open",
+    "priority": "Medium",
+    "repeat": "Every 3 Days"
+  },
+  {
+    "id": "t5",
+    "taskTitle": "Case update follow-up",
+    "relatedProspect": "p7",
+    "dueDate": "2026-02-22",
+    "assignedTo": "u4",
+    "status": "Completed",
+    "priority": "Low",
+    "repeat": "Daily"
+  }
+]

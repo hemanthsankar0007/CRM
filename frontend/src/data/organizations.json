@@ -1,0 +1,65 @@
+[
+  {
+    "id": "o1",
+    "organizationName": "Pulse Apps",
+    "industry": "SaaS",
+    "website": "https://pulseapps.io",
+    "assignedOwner": "u2",
+    "linkedProspects": ["p1"],
+    "linkedOpportunities": ["op1"]
+  },
+  {
+    "id": "o2",
+    "organizationName": "BloomStack",
+    "industry": "E-commerce",
+    "website": "https://bloomstack.com",
+    "assignedOwner": "u3",
+    "linkedProspects": ["p2"],
+    "linkedOpportunities": ["op2"]
+  },
+  {
+    "id": "o3",
+    "organizationName": "FinEdge",
+    "industry": "Fintech",
+    "website": "https://finedge.in",
+    "assignedOwner": "u2",
+    "linkedProspects": ["p3"],
+    "linkedOpportunities": ["op3"]
+  },
+  {
+    "id": "o4",
+    "organizationName": "OrbitPay",
+    "industry": "Payments",
+    "website": "https://orbitpay.com",
+    "assignedOwner": "u3",
+    "linkedProspects": ["p4"],
+    "linkedOpportunities": ["op4"]
+  },
+  {
+    "id": "o5",
+    "organizationName": "Northlane",
+    "industry": "Logistics",
+    "website": "https://northlane.io",
+    "assignedOwner": "u3",
+    "linkedProspects": ["p6"],
+    "linkedOpportunities": ["op6"]
+  },
+  {
+    "id": "o6",
+    "organizationName": "CloudNest",
+    "industry": "Cloud Infrastructure",
+    "website": "https://cloudnest.tech",
+    "assignedOwner": "u2",
+    "linkedProspects": ["p7"],
+    "linkedOpportunities": ["op7"]
+  },
+  {
+    "id": "o7",
+    "organizationName": "Peak Commerce",
+    "industry": "Retail Tech",
+    "website": "https://peakcommerce.co",
+    "assignedOwner": "u3",
+    "linkedProspects": ["p8"],
+    "linkedOpportunities": ["op8"]
+  }
+]

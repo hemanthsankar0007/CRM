@@ -1,0 +1,30 @@
+[
+  {
+    "id": "u1",
+    "name": "Aarav Menon",
+    "email": "aarav@klyrocrm.com",
+    "role": "Admin",
+    "avatar": "AM"
+  },
+  {
+    "id": "u2",
+    "name": "Rhea Kapoor",
+    "email": "rhea@klyrocrm.com",
+    "role": "Sales",
+    "avatar": "RK"
+  },
+  {
+    "id": "u3",
+    "name": "Kabir Shah",
+    "email": "kabir@klyrocrm.com",
+    "role": "Sales",
+    "avatar": "KS"
+  },
+  {
+    "id": "u4",
+    "name": "Naina Gupta",
+    "email": "naina@klyrocrm.com",
+    "role": "Support",
+    "avatar": "NG"
+  }
+]
